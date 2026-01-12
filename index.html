@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        /* SIMPLE CSS STYLES */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: sans-serif; }
+        body { background: #080808; color: #fff; }
+        
+        /* HEADER */
+        #header { width: 100%; height: 100vh; background: #080808; }
+        .container { padding: 10px 10%; }
+        
+        /* NAVIGATION */
+        nav { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; padding-top: 20px; }
+        .logo { font-size: 30px; font-weight: bold; color: #ff004f; text-decoration: none; }
+        nav ul li { display: inline-block; list-style: none; margin: 10px 20px; }
+        nav ul li a { color: #fff; text-decoration: none; font-size: 18px; }
+        nav ul li a:hover { color: #ff004f; } 
+
+        /* HERO TEXT */
+        .header-text { margin-top: 20%; font-size: 30px; }
+        .header-text h1 { font-size: 60px; margin-top: 20px; }
+        .header-text span { color: #ff004f; }
+
+        /* ABOUT SECTION */
+        #about { padding: 80px 0; color: #ababab; }
+        .row { display: flex; justify-content: space-between; flex-wrap: wrap; }
+        .about-col-1 { flex-basis: 35%; }
+        .about-col-1 img { width: 100%; border-radius: 15px; }
+        .about-col-2 { flex-basis: 60%; }
+        .sub-title { font-size: 60px; font-weight: 600; color: #fff; }
+        
+        /* TABS */
+        .tab-titles { display: flex; margin: 20px 0 40px; }
+        .tab-links { margin-right: 50px; font-size: 18px; font-weight: 500; cursor: pointer; position: relative; }
+        .tab-links.active-link { color: #ff004f; border-bottom: 2px solid #ff004f; }
+        
+        /* TAB CONTENT */
+        .tab-contents { display: none; }
+        .tab-contents.active-tab { display: block; }
+        .tab-contents ul li { list-style: none; margin: 10px 0; }
+        .tab-contents ul li span { color: #ff4f7f; font-size: 14px; }
+
+        /* --- NEW: SPLIT CERTIFICATES INTO 2 COLUMNS --- */
+        #certificates ul {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two equal columns */
+            gap: 0 40px; /* Space between columns */
+        }
+
+        /* CONTACT SECTION */
+        #contact { padding: 50px 0; }
+        .contact-list p { margin-bottom: 20px; font-size: 18px; }
+        .contact-list i { color: #ff004f; margin-right: 15px; font-size: 20px; }
+        .contact-list a { color: #fff; text-decoration: none; }
+        .contact-list a:hover { color: #ff004f; }
+
+        /* MOBILE RESPONSIVE */
+        @media only screen and (max-width: 600px) {
+            .header-text { margin-top: 100%; font-size: 16px; }
+            .header-text h1 { font-size: 30px; }
+            .sub-title { font-size: 40px; }
+            .about-col-1, .about-col-2 { flex-basis: 100%; }
+            .about-col-1 { margin-bottom: 30px; }
+            
+            /* On mobile, make certificates 1 column again so it's readable */
+            #certificates ul { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">PORTFOLIO</a>
+                <ul>
+                    <li><a href="#header">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="header-text">
+                <p>Btech Student</p>
+                <h1>Hi, I'm <span>Sadhana Shreya J</span><br>From India</h1>
+            </div>
+        </div>
+    </div>
+
+    <div id="about">
+        <div class="container">
+            <div class="row">
+                <div class="about-col-1">
+                    <img src="image.png" alt="My Photo"> 
+                </div>
+                <div class="about-col-2">
+                    <h1 class="sub-title">About Me</h1>
+                    <p>A BTech student who enjoys learning new things, exploring web development, and improving skills step by step while growing through real-world experience.</p>
+
+                    <div class="tab-titles">
+                        <p class="tab-links active-link" onclick="opentab('experience')">Experience</p>
+                        <p class="tab-links" onclick="opentab('certificates')">Certificates</p>
+                        <p class="tab-links" onclick="opentab('education')">Education</p>
+                    </div>
+
+                    <div class="tab-contents active-tab" id="experience">
+                        <ul>
+                            <li><span>2025 - Present</span><br>Web Developer Intern - IQmath technologies</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-contents" id="certificates">
+                        <ul>
+                            <li><span>2025</span> - CSS3 by Infosys</li>
+                            <li><span>2025</span> - Frontend Developer by Infosys</li>
+                            <li><span>2025</span> - HTML by Infosys</li>
+                            <li><span>2025</span> - JAVA 11 by Infosys</li>
+                            <li><span>2025</span> - JavaScript by Infosys</li>
+                            <li><span>2025</span> - Networking by Infosys</li>
+                            <li><span>2025</span> - Web Developer by Udemy</li>
+                        </ul>
+                    </div>
+
+                    <div class="tab-contents" id="education">
+                        <ul>
+                            <li><span>2024 - 2028</span><br>B.Tech IT - St Joseph College Of Engineering</li>
+                            <li><span>2024</span><br>Higher Secondary - St Joseph Hr Sec School</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contact">
+        <div class="container">
+            <h1 class="sub-title">Contact</h1>
+            <div class="contact-list">
+                
+                <p><i class="fas fa-phone-square-alt"></i> Contact Number: 8838344590</p>
+                
+                <p><i class="fas fa-paper-plane"></i> Email: sadhanashreya28@gmail.com</p>
+                
+                <p>
+                    <i class="fab fa-linkedin"></i> LinkedIn: 
+                    <a href="https://www.linkedin.com/in/sadhana-shreya/" target="_blank">https://www.linkedin.com/in/sadhana-shreya-011148337/</a>
+                </p>
+
+                <p>
+                    <i class="fab fa-github"></i> GitHub: 
+                    <a href="https://github.com/sadhanashreya/" target="_blank">https://github.com/sadhanashreya28</a>
+                </p>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var tablinks = document.getElementsByClassName("tab-links");
+        var tabcontents = document.getElementsByClassName("tab-contents");
+
+        function opentab(tabname){
+            for(tablink of tablinks){
+                tablink.classList.remove("active-link");
+            }
+            for(tabcontent of tabcontents){
+                tabcontent.classList.remove("active-tab");
+            }
+            event.currentTarget.classList.add("active-link");
+            document.getElementById(tabname).classList.add("active-tab");
+        }
+    </script>
+</body>
+</html>
